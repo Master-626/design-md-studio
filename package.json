@@ -1,0 +1,28 @@
+{
+  "name": "design-md-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local studio for intentional DESIGN.md systems, live previews, and explainable design checks.",
+  "license": "MIT",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "npm run typecheck",
+    "test": "node scripts/test.mjs",
+    "test:e2e": "playwright test",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "screenshots": "node --import tsx scripts/screenshots.mjs",
+    "verify": "npm run lint && npm test && npm run build && npm run test:e2e"
+  },
+  "dependencies": { "yaml": "2.9.1" },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.10.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}
