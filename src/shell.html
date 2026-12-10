@@ -1,0 +1,132 @@
+<header class="app-header">
+  <a class="brand" href="#studio" aria-label="design.md studio home">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span>design<span class="brand-dot">.</span>md <span class="brand-light">studio</span></span>
+    <span class="beta-label">LOCAL FIRST</span>
+  </a>
+  <nav class="main-nav" aria-label="Workspace">
+    <button type="button" data-view="studio" aria-current="page"><span class="nav-icon" data-icon="sliders"></span>Studio</button>
+    <button type="button" data-view="check"><span class="nav-icon" data-icon="scan"></span>Design check</button>
+    <button type="button" data-view="export"><span class="nav-icon" data-icon="export"></span>Export</button>
+  </nav>
+  <div class="header-tools">
+    <span class="local-indicator"><span></span>On your device</span>
+    <button class="icon-button" id="help-button" type="button" aria-label="About this studio" title="About this studio"><span data-icon="help"></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="view-studio" class="workspace-view" aria-labelledby="studio-heading">
+    <div class="workspace-heading">
+      <div><p class="eyebrow">YOUR IDEAS. A CLEARER DESIGN LANGUAGE.</p><h1 id="studio-heading">Design with <em>intent.</em></h1><p class="heading-copy">A point of view for your next interface, written in DESIGN.md.</p></div>
+      <div class="heading-actions">
+        <button type="button" id="import-design-button" class="button button-secondary"><span data-icon="upload"></span>Import .md</button>
+        <button type="button" class="button button-dark" data-view="export">Export design<span data-icon="arrow-up-right"></span></button>
+      </div>
+    </div>
+    <div id="global-notice" class="notice" role="alert" hidden></div>
+    <div class="preset-heading"><h2>CHOOSE A STARTING POINT</h2><span>Four perspectives. Make one your own.</span></div>
+    <div id="preset-list" class="preset-list" aria-label="Design presets"></div>
+    <div class="studio-grid">
+      <aside class="token-panel panel" aria-labelledby="tokens-heading">
+        <div class="panel-heading"><div><span class="section-square"></span><h2 id="tokens-heading">The design system</h2></div><span class="small-tag">24 TOKENS</span></div>
+        <div class="editor-tools">
+          <div class="segmented" role="group" aria-label="Editor mode">
+            <button type="button" id="mode-visual" aria-pressed="true">Visual</button>
+            <button type="button" id="mode-source" aria-pressed="false"><span data-icon="code"></span>Source</button>
+          </div>
+          <div class="history-buttons"><button type="button" id="undo-button" class="icon-button" aria-label="Undo edit" title="Undo edit" disabled><span data-icon="undo"></span></button><button type="button" id="redo-button" class="icon-button" aria-label="Redo edit" title="Redo edit" disabled><span data-icon="redo"></span></button></div>
+        </div>
+        <div id="visual-editor" class="editor-scroll">
+          <label class="name-label" for="design-name">SYSTEM NAME</label>
+          <input id="design-name" class="name-input" data-path="name" maxlength="80" spellcheck="false" aria-describedby="field-error" />
+          <div id="token-fields"></div>
+        </div>
+        <div id="source-editor" class="source-editor" hidden>
+          <div class="source-caption"><label for="design-source">DESIGN.md</label><span>YAML + Markdown</span></div>
+          <textarea id="design-source" spellcheck="false" wrap="off" aria-describedby="source-status" aria-label="DESIGN.md source"></textarea>
+          <p id="source-status" class="source-status">Valid document. Preview is in sync.</p>
+          <p class="source-note">Invalid edits stay here while the last valid design remains visible. Visual edits normalize YAML formatting.</p>
+          <button type="button" id="restore-source" class="text-button" hidden>Restore last valid source</button>
+        </div>
+        <p id="field-error" class="field-error" role="alert" hidden></p>
+        <div class="editor-footer"><span id="save-status"><i></i>Saved in this browser</span><button type="button" id="reset-button" class="text-button">Reset</button></div>
+      </aside>
+      <section class="preview-panel panel" aria-labelledby="preview-heading">
+        <div class="panel-heading preview-heading"><div><span class="live-dot"></span><h2 id="preview-heading">Live preview</h2><span class="preview-subtitle">/ Fieldwork</span></div><div class="preview-controls" role="group" aria-label="Preview size"><button type="button" id="preview-desktop" class="icon-button is-active" aria-label="Desktop preview" aria-pressed="true" title="Desktop preview"><span data-icon="desktop"></span></button><button type="button" id="preview-mobile" class="icon-button" aria-label="Mobile preview" aria-pressed="false" title="Mobile preview"><span data-icon="mobile"></span></button></div></div>
+        <div class="preview-stage" id="preview-stage">
+          <div class="preview-window">
+            <div class="preview-chrome"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>fieldwork / a sample landing page</span><span class="preview-chrome-icon" data-icon="lock"></span></div>
+            <iframe id="live-preview" title="Live landing page preview" sandbox="" referrerpolicy="no-referrer"></iframe>
+          </div>
+        </div>
+        <div class="preview-meta"><span><i class="metric-dot"></i><span id="contrast-metric"></span></span><span id="type-metric"></span><span id="spacing-metric"></span><button id="check-preview-button" class="text-button" type="button">Check this design<span data-icon="arrow-right"></span></button></div>
+      </section>
+    </div>
+    <p class="upload-reminder"><span data-icon="lock"></span>Your work stays in this browser. Only import material you own or are licensed to use.</p>
+    <input type="file" id="design-file" accept=".md,.markdown,text/markdown,text/plain" hidden />
+  </section>
+
+  <section id="view-check" class="workspace-view" aria-labelledby="check-heading" hidden>
+    <div class="workspace-heading">
+      <div><p class="eyebrow">A SECOND OPINION, WITH REASONS.</p><h1 id="check-heading">Less predictable. <em>More you.</em></h1><p class="heading-copy">Spot familiar design patterns. Get specific ways to move beyond them.</p></div>
+      <span class="private-chip"><span data-icon="shield"></span>LOCAL RULES · ZERO REQUESTS</span>
+    </div>
+    <div class="checker-grid">
+      <section class="panel checker-input-panel" aria-labelledby="check-source-heading">
+        <div class="panel-heading"><div><span class="section-square"></span><h2 id="check-source-heading">Your HTML &amp; CSS</h2></div><span class="small-tag">TEXT ONLY</span></div>
+        <div class="sample-tools"><span>Try an example</span><button type="button" id="sample-generic" class="sample-button">The familiar one<span data-icon="arrow-down-right"></span></button><button type="button" id="sample-considered" class="sample-button">A considered one<span data-icon="arrow-down-right"></span></button></div>
+        <div class="checker-source-wrap" id="check-dropzone">
+          <div class="source-caption"><label for="check-source">HTML, CSS, OR BOTH</label><button type="button" id="upload-check-button" class="text-button"><span data-icon="upload"></span>Upload file</button></div>
+          <textarea id="check-source" aria-label="HTML and CSS to check" spellcheck="false" placeholder="Paste your HTML and CSS here. Nothing is executed or rendered." maxlength="250000"></textarea>
+          <div class="source-bottom"><span id="character-count">0 / 250,000 characters</span><span>⌘ / Ctrl + Enter to check</span></div>
+        </div>
+        <div class="check-actions"><p>Only upload material you own or are licensed to use.<br /><span>Your source is analyzed as text and never rendered.</span></p><button type="button" id="run-check" class="button button-dark"><span data-icon="scan"></span>Run local check</button></div>
+        <p id="check-error" class="field-error" role="alert" hidden></p>
+        <input type="file" id="check-file" accept=".html,.htm,.css,.txt,text/html,text/css,text/plain" hidden />
+        <div class="check-note"><span data-icon="info"></span><p>A pattern signal, not a taste test. This checker cannot determine authorship, visual quality, or accessibility. It only reads the code you supply.</p></div>
+      </section>
+      <section class="panel report-panel" aria-labelledby="report-heading" aria-busy="false">
+        <div class="panel-heading"><div><span class="section-square"></span><h2 id="report-heading">A little perspective</h2></div><span class="small-tag" id="report-state">READY WHEN YOU ARE</span></div>
+        <div id="report-empty" class="report-empty"><div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div><h3>Every choice tells a story.</h3><p>Run a check to see which patterns are making yours feel familiar.</p><button type="button" class="text-button" id="try-example">Start with an example<span data-icon="arrow-right"></span></button></div>
+        <div id="report-content" hidden>
+          <div class="score-summary"><div class="score-dial" id="score-dial"><div><strong id="score-value">0</strong><span>OUT OF 100</span></div></div><div class="score-copy"><p class="eyebrow">GENERIC LOOK SIGNAL</p><h3 id="score-level"></h3><p id="score-explanation"></p></div></div>
+          <div class="findings-heading"><h3 id="findings-count"></h3><button type="button" id="download-report" class="text-button"><span data-icon="download"></span>Report</button></div>
+          <div id="findings" class="findings"></div>
+          <div class="report-next"><div><strong>Start with a different point of view.</strong><p>Explore a preset, then make the details yours.</p></div><button type="button" id="apply-warm-preset" class="button button-secondary">Try Warm Paper<span data-icon="arrow-right"></span></button></div>
+        </div>
+      </section>
+    </div>
+    <div class="rules-footnote"><span data-icon="code"></span><span>Deterministic, inspectable rules. The same source always receives the same score.</span><button type="button" id="rules-button" class="text-button">How scoring works<span data-icon="arrow-up-right"></span></button></div>
+  </section>
+
+  <section id="view-export" class="workspace-view" aria-labelledby="export-heading" hidden>
+    <div class="workspace-heading"><div><p class="eyebrow">FROM INTENTION TO IMPLEMENTATION.</p><h1 id="export-heading">Make it <em>part of your process.</em></h1><p class="heading-copy">One design language. Ready for your stylesheet, your framework, or your next prompt.</p></div><span class="private-chip"><span data-icon="check"></span>GENERATED LOCALLY</span></div>
+    <div class="export-grid">
+      <aside class="export-sidebar">
+        <section class="panel system-card"><p class="eyebrow">YOUR CURRENT SYSTEM</p><div class="system-monogram" id="system-monogram" aria-hidden="true">Aa<span>01 / 04</span></div><h2 id="export-system-name"></h2><div id="export-swatches" class="export-swatches"></div><p id="export-system-description"></p><span class="system-detail">24 tokens · 6 categories · 1 point of view</span><button type="button" class="text-button" data-view="studio">Back to the studio<span data-icon="arrow-right"></span></button></section>
+        <div class="export-tip"><span data-icon="info"></span><p>Keep DESIGN.md alongside your source. It gives people and coding agents a shared description of what your interface should feel like.</p></div>
+      </aside>
+      <section class="panel export-panel" aria-labelledby="export-code-heading">
+        <div id="export-formats" class="export-formats" role="group" aria-label="Export format"><button type="button" data-format="design" aria-pressed="true">DESIGN.md</button><button type="button" data-format="css" aria-pressed="false">CSS variables</button><button type="button" data-format="tailwind3" aria-pressed="false">Tailwind v3</button><button type="button" data-format="tailwind4" aria-pressed="false">Tailwind v4</button><button type="button" data-format="agent" aria-pressed="false">Agent rules</button></div>
+        <div class="export-file-heading"><div><span data-icon="file"></span><h2 id="export-code-heading">DESIGN.md</h2></div><div><button type="button" id="copy-export" class="button button-secondary button-small"><span data-icon="copy"></span>Copy</button><button type="button" id="download-export" class="button button-dark button-small"><span data-icon="download"></span>Download</button></div></div>
+        <p id="export-description" class="export-description"></p>
+        <pre class="export-code" tabindex="0" aria-label="Generated export code"><code id="export-code"></code></pre>
+        <div class="export-footer"><span><i class="live-dot"></i>In sync with your tokens</span><span id="export-size"></span></div>
+      </section>
+    </div>
+    <p id="export-warning" class="notice" hidden></p>
+  </section>
+</main>
+<footer class="app-footer"><span>LESS DEFAULT. MORE DELIBERATE.</span><span>Original rules. No accounts. No cloud. <i></i> MIT licensed</span></footer>
+<div id="toast" class="toast" hidden><span data-icon="check"></span><span id="toast-message"></span></div>
+<div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="help-dialog" class="studio-dialog" aria-labelledby="help-title">
+  <button type="button" class="icon-button dialog-close" data-close="help-dialog" aria-label="Close help"><span data-icon="close"></span></button><p class="eyebrow">A SMALL STUDIO. A CLEAR POINT OF VIEW.</p><h2 id="help-title">Your browser is<br />the workspace.</h2>
+  <ol class="help-steps"><li><strong>Choose a perspective.</strong><p>Start with an original preset or import a DESIGN.md file.</p></li><li><strong>Make it yours.</strong><p>Edit every token visually or in the source. The landing page updates as you work. Invalid source stays editable while your last valid preview remains visible.</p></li><li><strong>Ask for a second opinion.</strong><p>Paste HTML and CSS into Design check for a deterministic list of familiar patterns and specific suggestions.</p></li><li><strong>Take the system with you.</strong><p>Download your design, CSS variables, framework snippets, or instructions for a coding agent.</p></li></ol>
+  <div class="help-privacy"><strong>Private by design</strong><p>Design drafts are saved in this browser when storage is available. Checker input stays in memory. No source is uploaded, no site is scraped, and no model, account, analytics, or external fonts are used. Reset clears the saved draft. Download your work before clearing browser data.</p></div>
+  <p class="help-credit">An original, AI-assisted open-source project. Its scores are heuristics, not evidence that a page was made by AI.</p>
+  <button type="button" class="button button-dark" data-close="help-dialog">Back to making things<span data-icon="arrow-right"></span></button>
+</dialog>
+<dialog id="rules-dialog" class="studio-dialog rules-dialog" aria-labelledby="rules-title"><button type="button" class="icon-button dialog-close" data-close="rules-dialog" aria-label="Close scoring rules"><span data-icon="close"></span></button><p class="eyebrow">NO MYSTERY NUMBER.</p><h2 id="rules-title">A score you can<br />take apart.</h2><p class="dialog-intro">Each detected rule adds its stated weight once. Points are summed and capped at 100. Comments and scripts are excluded. Context still matters: a useful pattern can be the right choice.</p><div id="rules-list"></div><p class="help-credit">The checker reads static HTML and CSS. It does not render layouts, load linked stylesheets, or evaluate computed styles. Framework-generated class names and dynamic styling can be missed.</p></dialog>
+<dialog id="reset-dialog" class="studio-dialog small-dialog" aria-labelledby="reset-title"><p class="eyebrow">A FRESH SHEET.</p><h2 id="reset-title">Reset this workspace?</h2><p class="dialog-intro">This clears the saved draft and restores Warm Paper. Download anything you want to keep first. You can undo the reset during this session.</p><div class="dialog-actions"><button type="button" class="button button-secondary" data-close="reset-dialog">Keep editing</button><button type="button" id="confirm-reset" class="button button-dark">Reset workspace</button></div></dialog>
