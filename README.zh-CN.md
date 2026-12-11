@@ -34,7 +34,7 @@ npm run preview
 - **完整预览**：原创示例页面包含首屏、功能、价格和页脚，可切换桌面与移动尺寸。示例产品与价格均为虚构。
 - **四种原创预设**：Swiss Editorial、Brutalist Mono、Warm Paper、Industrial Grid，全部可继续编辑。
 - **本地设计检查**：粘贴或导入 HTML/CSS，九项确定性规则给出 0–100 分、证据和一行修改建议。内置模板化示例为 100 分，另一份简洁示例为 0 分。
-- **导出**：`DESIGN.md`、CSS 自定义属性、Tailwind v3/v4 兼容片段，以及包含完整设计快照的编码代理规则。
+- **导出**：`DESIGN.md`、CSS 自定义属性、Tailwind v3/v4 兼容片段、包含完整设计快照的编码代理规则，以及供脚本读取的 `design.json`。
 - **工作区**：设计草稿在浏览器允许时保存到 `localStorage`，支持当前会话内撤销/重做、导入、下载和重置。
 
 ![设计编辑器和实时预览](docs/studio.png)
