@@ -57,6 +57,21 @@ test('YAML aliases, anchors, explicit tags and prototype keys are rejected', () 
   assert.equal(({} as Record<string, unknown>).polluted, undefined);
 });
 
+test('YAML diagnostics count the opening delimiter in LF and CRLF documents', () => {
+  for (const newline of ['\n', '\r\n']) {
+    const source = ['---', 'version: 1', 'version: 1', '---', ''].join(newline);
+    assert.throws(() => parseDesign(source), /^Error: Line 3: .*unique/i);
+  }
+});
+
+test('Unicode line separators inside YAML comments do not end frontmatter', () => {
+  const document = fresh();
+  for (const separator of ['\u2028', '\u2029']) {
+    const source = serializeDesign(document).replace('version: 1', `# Comment${separator}---\nversion: 1`);
+    assert.deepEqual(parseDesign(source), document);
+  }
+});
+
 test('missing, unsupported and misspelled tokens do not silently disappear', () => {
   const source = serializeDesign(fresh());
   assert.throws(() => parseDesign(source.replace('version: 1', 'version: 2')), /version must be 1/);
