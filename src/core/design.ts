@@ -192,9 +192,10 @@ export function parseDesign(text: string): DesignDocument {
   const opening = source.match(/^---[ \t]*\r?\n/);
   if (!opening) throw new Error('Line 1: DESIGN.md must begin with a --- YAML frontmatter delimiter.');
   const rest = source.slice(opening[0].length);
-  const closing = /^---[ \t]*(?:\r?\n|$)/m.exec(rest);
+  // Match the same line endings as the opener. Unicode separators can occur inside YAML text.
+  const closing = /(^|\n)---[ \t]*(?:\r?\n|$)/.exec(rest);
   if (!closing) throw new Error('Missing closing --- delimiter after the YAML design tokens.');
-  const yaml = rest.slice(0, closing.index);
+  const yaml = rest.slice(0, closing.index + closing[1]!.length);
   if (yaml.length > DESIGN_LIMITS.maxFrontmatterCharacters) throw new Error('YAML frontmatter must be at most 16,000 characters.');
   const rationale = rest.slice(closing.index + closing[0].length);
   let document;
