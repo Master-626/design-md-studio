@@ -178,7 +178,7 @@ test('HTML and CSS uploads run locally and unsupported uploads retain the previo
   await expect(page.getByRole('textbox', { name: 'HTML and CSS to check' })).toHaveValue(uploaded);
 });
 
-test('all five export formats download the exact visible code and clipboard copying works', async ({ page, context }) => {
+test('all six export formats download the exact visible code and clipboard copying works', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await openStudio(page);
   await page.getByLabel('SYSTEM NAME', { exact: true }).fill('Workshop system');
@@ -188,6 +188,7 @@ test('all five export formats download the exact visible code and clipboard copy
     ['CSS variables', 'design-tokens.css'],
     ['Tailwind v3', 'tailwind.config.mjs'],
     ['Tailwind v4', 'design-theme.css'],
+    ['JSON', 'design.json'],
     ['Agent rules', 'AGENT-RULES.md'],
   ] as const;
   for (const [label, filename] of formats) {
@@ -196,11 +197,34 @@ test('all five export formats download the exact visible code and clipboard copy
     expect(code?.length).toBeGreaterThan(100);
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download', exact: true }).click()]);
     expect(download.suggestedFilename()).toBe(filename);
-    expect(await downloadedText(download)).toBe(code);
+    const content = await downloadedText(download);
+    expect(content).toBe(code);
+    if (filename === 'design.json') {
+      expect(JSON.parse(content)).toMatchObject({
+        version: 1,
+        name: 'Workshop system',
+        tokens: { colors: { accent: '#a44b32' } },
+        rationale: expect.any(String),
+      });
+    }
   }
   await page.getByRole('button', { name: 'Copy', exact: true }).click();
   await expect(page.locator('#toast-message')).toHaveText('AGENT-RULES.md copied.');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await page.locator('#export-code').textContent());
+});
+
+test('clipboard confirmation names the file copied even after switching formats', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => new Promise<void>((resolve) => {
+      window.addEventListener('clipboard-test-complete', () => resolve(), { once: true });
+    });
+  });
+  await openStudio(page);
+  await goTo(page, 'Export');
+  await page.getByRole('button', { name: 'Copy', exact: true }).click();
+  await page.getByRole('button', { name: 'CSS variables', exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event('clipboard-test-complete')));
+  await expect(page.locator('#toast-message')).toHaveText('DESIGN.md copied.');
 });
 
 test('clipboard denial offers a usable selected-text fallback', async ({ page }) => {
@@ -289,7 +313,7 @@ test('a corrupted saved workspace recovers visibly and unavailable storage remai
   await expect(page.locator('#export-code')).toContainText('Session design');
 });
 
-test('production assets and checker workers load only from the application origin without browser errors', async ({ page }) => {
+test('production assets and checker workers load only from the application origin without browser errors', async ({ page, baseURL }) => {
   const errors: string[] = [];
   const requests: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -302,7 +326,8 @@ test('production assets and checker workers load only from the application origi
   await expect(page.locator('#export-code')).not.toBeEmpty();
   const httpRequests = requests.filter((url) => /^https?:/.test(url));
   expect(httpRequests.length).toBeGreaterThan(2);
-  expect(httpRequests.every((url) => url.startsWith('http://127.0.0.1:4173/design-md-studio/'))).toBe(true);
+  expect(baseURL).toBeDefined();
+  expect(httpRequests.every((url) => url.startsWith(baseURL!))).toBe(true);
   expect(errors).toEqual([]);
 });
 
