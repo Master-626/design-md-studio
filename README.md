@@ -1,6 +1,6 @@
 # design-md-studio
 
-**Give your interface a point of view.** Edit a `DESIGN.md` design system, see a landing page respond, and inspect familiar design patterns with an explainable local check.
+Edit and preview a `DESIGN.md` design system in your browser. Start with a preset, tune your tokens against a live landing page, and export the result for your project. The built-in checker explains which familiar patterns it finds in pasted HTML or CSS.
 
 | A familiar starting point | A more considered direction |
 | --- | --- |
@@ -10,9 +10,15 @@ The first example scores **100/100** in the local checker. The alternative uses 
 
 **Static · No API key · No backend · MIT · AI-assisted**
 
-[Quick start](#quick-start) · [What you can do](#what-you-can-do) · [How scoring works](docs/checker-rules.md) · [Architecture](docs/architecture.md) · [简体中文](README.zh-CN.md)
+[Quick start](#quick-start) · [What you can do](#what-you-can-do) · [How scoring works](docs/checker-rules.md) · [Architecture](docs/architecture.md) · [中文简介](#中文简介)
 
 ![The studio with a structured token editor, original presets, and a live landing-page preview](docs/studio.png)
+
+## 中文简介
+
+design-md-studio 是一个在浏览器中运行的 `DESIGN.md` 编辑器。可以从预设开始，通过可视化表单或 YAML/Markdown 源码编辑设计令牌，并实时预览桌面和移动端示例页面。也可以粘贴 HTML 或 CSS，查看本地检查器给出的规则、证据和建议。
+
+设计可导出为 Markdown、CSS、Tailwind 配置片段、编码代理规则或供脚本使用的 `design.json`。应用无需后端或 API 密钥。安装依赖后运行 `npm run dev` 即可启动。详见[简体中文文档](README.zh-CN.md)。
 
 ## Quick start
 
@@ -67,7 +73,7 @@ A high score means several familiar conventions appeared together. A low score m
 
 ### Take the system with you
 
-Copy or download any of these outputs:
+Open **Export**, select a format, then choose **Copy** or **Download**.
 
 | Output | Use |
 | --- | --- |
@@ -76,8 +82,9 @@ Copy or download any of these outputs:
 | Tailwind v3 compatibility snippet | An ESM configuration with the design values under `theme.extend`. Adapt the content globs to your project. |
 | Tailwind v4 compatibility snippet | A CSS-first `@theme` block and primitive custom properties. Requires the framework in the destination project. |
 | Agent rules | Original implementation instructions and an embedded `DESIGN.md` snapshot. |
+| JSON (`design.json`) | The schema version, system name, validated tokens, and Markdown rationale for scripts and build tools. |
 
-The studio itself does not depend on a CSS framework. Compatibility labels describe export targets only.
+Use `DESIGN.md` when you want to import the system back into the studio. The Tailwind snippets are for projects that already use Tailwind.
 
 ## Privacy and practical limits
 
@@ -89,16 +96,16 @@ The studio itself does not depend on a CSS framework. Compatibility labels descr
 - A hosted copy needs an initial page load. This release does not install an offline-caching service worker. Use the local server when you need predictable offline use after dependencies are installed.
 - Optional screenshot-to-design, generative rewrite, and model-provider features are not included in this release. Every implemented workflow works without a key.
 
-## Verify and regenerate screenshots
+## Verify locally
 
 ```sh
 npm ci
 npm run lint
+npm run typecheck
 npm test
 npm run build
 npx playwright install chromium
 npm run test:e2e
-npm run screenshots
 ```
 
 On Linux, `npx playwright install --with-deps chromium` can install the browser's required system packages. The browser tests start the production preview server automatically. Screenshot generation writes the committed PNG examples to `docs/`.
@@ -107,19 +114,18 @@ An existing Chromium installation can be selected with `PLAYWRIGHT_CHROMIUM_EXEC
 
 | Command | What it checks |
 | --- | --- |
-| `npm run lint` | Strict TypeScript checking; this project does not claim a separate formatting linter. |
+| `npm run lint` | Runs the project's strict TypeScript check. |
+| `npm run typecheck` | The same TypeScript check invoked by lint and build. |
 | `npm test` | Parser/serializer round trips, token validation, exports, local rules, preview safety, and editor state. |
 | `npm run build` | Type checking plus the production bundle with `/design-md-studio/` as its base. |
 | `npm run test:e2e` | Browser workflows against the production build. |
 | `npm run screenshots` | Reproducible desktop, mobile, checker, and before/after documentation images. |
 
-CI runs type checks, unit tests, and the build on both Linux and Windows with Node.js 24, then runs the browser suite on Linux. No test gate uses `continue-on-error`. The dependency lockfile is included.
+CI runs lint, unit tests, and the build on Linux and Windows with Node.js 24, then runs the browser suite on Linux. Both lint and build invoke type checking.
 
 ## Deploy later to GitHub Pages
 
-This repository is prepared for **`Master-626/design-md-studio`**; creating or publishing that repository is a separate action.
-
-1. Push this source to the `main` branch of the repository.
+1. Push this source to the `main` branch of your GitHub repository.
 2. In **Settings → Pages**, select **GitHub Actions** as the build source.
 3. The **Deploy Pages** workflow then runs on every push to `main`; it can also be started manually from **Actions**.
 
