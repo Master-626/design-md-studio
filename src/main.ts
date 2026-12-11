@@ -2,7 +2,7 @@ import './style.css';
 import shell from './shell.html?raw';
 import { DESIGN_LIMITS, EASING_OPTIONS, FONT_OPTIONS, parseDesign, serializeDesign, validateDesign } from './core/design';
 import { PRESETS } from './core/presets';
-import { exportAgentRules, exportCSS, exportTailwindV3, exportTailwindV4 } from './core/export';
+import { exportAgentRules, exportCSS, exportDesignJSON, exportTailwindV3, exportTailwindV4 } from './core/export';
 import { CHECK_RULES, MAX_SOURCE_BYTES } from './core/checker';
 import { SAMPLE_CONSIDERED, SAMPLE_GENERIC } from './core/samples';
 import type { CheckResult, DesignDocument } from './core/types';
@@ -12,7 +12,7 @@ import { contrastRatio, History, readSnapshot, STORAGE_KEY } from './state';
 import type { Snapshot } from './state';
 
 type View = 'studio' | 'check' | 'export';
-type Format = 'design' | 'css' | 'tailwind3' | 'tailwind4' | 'agent';
+type Format = 'design' | 'css' | 'tailwind3' | 'tailwind4' | 'agent' | 'json';
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -358,6 +358,7 @@ const formats: Record<Format, { filename: string; mime: string; description: str
   tailwind3: { filename: 'tailwind.config.mjs', mime: 'text/javascript;charset=utf-8', description: 'Tailwind v3 compatibility. Merge this theme into your existing configuration and adjust content paths.', generate: exportTailwindV3 },
   tailwind4: { filename: 'design-theme.css', mime: 'text/css;charset=utf-8', description: 'Tailwind v4 compatibility. Theme variables and a reduced-motion override, ready for your CSS entry point.', generate: exportTailwindV4 },
   agent: { filename: 'AGENT-RULES.md', mime: 'text/markdown;charset=utf-8', description: 'A tool-independent instruction block with the full DESIGN.md snapshot. Review it before adding it to your agent instructions.', generate: exportAgentRules },
+  json: { filename: 'design.json', mime: 'application/json;charset=utf-8', description: 'The schema version, system name, tokens, and Markdown rationale for scripts and build tools.', generate: exportDesignJSON },
 };
 
 function renderExport(): void {
@@ -603,7 +604,8 @@ document.querySelectorAll<HTMLButtonElement>('[data-format]').forEach((button) =
 });
 $('#download-export').addEventListener('click', () => { const data = formats[format]; download(currentExport, data.filename, data.mime); });
 $('#copy-export').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(currentExport); notify(formats[format].filename + ' copied.'); }
+  const { filename } = formats[format];
+  try { await navigator.clipboard.writeText(currentExport); notify(filename + ' copied.'); }
   catch {
     const range = document.createRange(); range.selectNodeContents($('#export-code'));
     const selection = window.getSelection(); selection?.removeAllRanges(); selection?.addRange(range);
