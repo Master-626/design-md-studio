@@ -18,6 +18,11 @@ function colorTokens(document: DesignDocument): Record<string, string> {
   return { ...colors, 'accent-text': accentText };
 }
 
+/** Machine-readable snapshot with the same schema and values as DESIGN.md. */
+export function exportDesignJSON(input: DesignDocument): string {
+  return JSON.stringify(validateDesign(input), null, 2) + '\n';
+}
+
 /** Standalone custom properties: no framework, imports, remote fonts or assets. */
 export function exportCSS(input: DesignDocument): string {
   const document = validateDesign(input);

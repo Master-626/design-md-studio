@@ -2,10 +2,28 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { parseDesign } from '../src/core/design';
-import { exportAgentRules, exportCSS, exportTailwindV3, exportTailwindV4 } from '../src/core/export';
+import { exportAgentRules, exportCSS, exportDesignJSON, exportTailwindV3, exportTailwindV4 } from '../src/core/export';
 import { PRESETS } from '../src/core/presets';
 
 const document = PRESETS.find((preset) => preset.id === 'warm-paper')!.document;
+
+test('JSON export preserves every preset as a complete versioned design', () => {
+  for (const { document } of PRESETS) {
+    assert.deepEqual(JSON.parse(exportDesignJSON(document)), document);
+  }
+});
+
+test('JSON export validates tokens and retains Markdown whitespace and Unicode', () => {
+  const custom = structuredClone(document);
+  custom.rationale = '# 设计\r\nKeep "quotes" and trailing spaces.  \r\n';
+  custom.tokens.colors.accent = '#AABBCC';
+  const json = exportDesignJSON(custom);
+  custom.tokens.colors.accent = '#aabbcc';
+  assert.deepEqual(JSON.parse(json), custom);
+  assert.ok(json.endsWith('\n'));
+  custom.tokens.colors.accent = 'red';
+  assert.throws(() => exportDesignJSON(custom), /six-digit hex/);
+});
 
 test('CSS export contains all token families, a calculated scale and reduced motion', () => {
   const css = exportCSS(document);
